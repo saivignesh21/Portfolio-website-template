@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[Your Name] - Student Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons (GitHub, LinkedIn) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Using Tailwind's recommended 'Inter' font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Simple animation for section fade-in */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Styles for mobile menu */
+        .mobile-menu {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .mobile-menu.hidden {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- 
+      HEADER & NAVIGATION 
+      - Change links as needed
+      - 'fixed' and 'backdrop-blur-sm' create the modern sticky header effect
+    -->
+    <header class="bg-white/70 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 shadow-sm">
+        <div class="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Your Name / Logo -->
+                <a href="#" class="text-xl font-bold text-gray-900">[Your Name]</a>
+
+                <!-- Navigation Links (Desktop) -->
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#about"
+                        class="text-gray-600 hover:text-blue-600 transition-colors duration-200">About</a>
+                    <a href="#education"
+                        class="text-gray-600 hover:text-blue-600 transition-colors duration-200">Education</a>
+                    <a href="#experience"
+                        class="text-gray-600 hover:text-blue-600 transition-colors duration-200">Experience</a>
+                    <a href="#skills"
+                        class="text-gray-600 hover:text-blue-600 transition-colors duration-200">Skills</a>
+                    <a href="#projects"
+                        class="text-gray-600 hover:text-blue-600 transition-colors duration-200">Projects</a>
+                    <a href="#contact"
+                        class="text-gray-600 hover:text-blue-600 transition-colors duration-200">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-700 p-2 z-[60]">
+                    <i id="menu-icon" class="fas fa-bars fa-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Dropdown) -->
+        <div id="mobile-menu"
+            class="mobile-menu hidden md:hidden absolute top-0 right-0 w-3/4 h-screen bg-white shadow-xl z-[55] pt-16">
+            <nav class="flex flex-col items-center justify-center h-full space-y-8">
+                <a href="#about"
+                    class="mobile-menu-link text-2xl text-gray-700 hover:text-blue-600 transition-colors duration-200">About</a>
+                <a href="#education"
+                    class="mobile-menu-link text-2xl text-gray-700 hover:text-blue-600 transition-colors duration-200">Education</a>
+                <a href="#experience"
+                    class="mobile-menu-link text-2xl text-gray-700 hover:text-blue-600 transition-colors duration-200">Experience</a>
+                <a href="#skills"
+                    class="mobile-menu-link text-2xl text-gray-700 hover:text-blue-600 transition-colors duration-200">Skills</a>
+                <a href="#projects"
+                    class="mobile-menu-link text-2xl text-gray-700 hover:text-blue-600 transition-colors duration-200">Projects</a>
+                <a href="#contact"
+                    class="mobile-menu-link text-2xl text-gray-700 hover:text-blue-600 transition-colors duration-200">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-16"> <!-- Padding-top to offset the fixed header -->
+
+        <!-- 
+          HERO SECTION 
+          - This is the first thing visitors see.
+          - Replace placeholder image URL.
+          - Update your title (e.g., "Computer Science Student", "Aspiring Web Developer").
+          - Update social links (GitHub, LinkedIn).
+        -->
+        <section id="home" class="py-20 sm:py-32 bg-gradient-to-b from-white to-gray-50">
+            <div
+                class="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+                <!-- Left Column: Text & Links -->
+                <div class="text-center md:text-left">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-4">
+                        Hi, I'm [Your Name]
+                    </h1>
+                    <p class="text-xl text-blue-700 font-medium mb-6">
+                        [Your Title - e.g., Computer Science Student]
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8 max-w-lg mx-auto md:mx-0">
+                        I'm passionate about building modern web applications and solving complex problems. Currently
+                        studying at [Your University].
+                    </p>
+                    <!-- Social & Resume Links -->
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <a href="https://github.com/[your-username]" target="_blank" rel="noopener noreferrer"
+                            class="text-gray-600 hover:text-blue-600 transition-colors duration-200"
+                            aria-label="GitHub">
+                            <i class="fab fa-github fa-2x"></i>
+                        </a>
+                        <a href="https://linkedin.com/in/[your-username]" target="_blank" rel="noopener noreferrer"
+                            class="text-gray-600 hover:text-blue-600 transition-colors duration-200"
+                            aria-label="LinkedIn">
+                            <i class="fab fa-linkedin fa-2x"></i>
+                        </a>
+                        <a href="[path/to/your/resume.pdf]" target="_blank"
+                            class="inline-block bg-blue-600 text-white font-medium py-2 px-6 rounded-lg shadow-md hover:bg-blue-700 transition-all duration-200">
+                            View Resume
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Image -->
+                <div class="flex justify-center">
+                    <!-- 
+                      Placeholder Image: 
+                      Replace with a URL to a professional photo of yourself.
+                      A 1:1 aspect ratio (square) works well.
+                    -->
+                    <img src="https://placehold.co/400x400/E2E8F0/334155?text=Your\nPhoto"
+                        alt="A professional photo of [Your Name]"
+                        class="rounded-full w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 object-cover shadow-xl border-4 border-white">
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 
+          ABOUT ME SECTION
+          - Write 1-2 paragraphs about your passion, interests, and academic focus.
+        -->
+        <section id="about" class="py-24 bg-white fade-in-section">
+            <div class="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">About Me</h2>
+                <p class="text-lg text-gray-600 leading-relaxed mb-4">
+                    Hello! I'm a [Year, e.g., third-year] student at [Your University] pursuing a degree in [Your
+                    Major]. My passion lies at the intersection of technology and creativity, and I'm always eager to
+                    learn new skills and frameworks.
+                </p>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    Outside of academics, I enjoy [Your Hobby 1, e.g., contributing to open-source projects], [Your
+                    Hobby 2, e.g., hiking], and [Your Hobby 3, e.g., exploring new coffee shops]. I'm currently seeking
+                    [e.g., an internship] opportunities where I can apply my knowledge and grow as a developer.
+                </p>
+            </div>
+        </section>
+
+        <!-- 
+          EDUCATION SECTION
+          - Detail your degree, university, and relevant coursework.
+        -->
+        <section id="education" class="py-24 bg-gray-50 fade-in-section">
+            <div class="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-12">Education</h2>
+                <div class="bg-white p-8 rounded-lg shadow-lg border border-gray-200">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl sm:text-2xl font-semibold text-blue-700">[Your Degree, e.g., B.S. in
+                            Computer Science]</h3>
+                        <span class="text-gray-500 font-medium whitespace-nowrap">[e.g., 2022 - 2026]</span>
+                    </div>
+                    <p class="text-lg text-gray-700 mb-4">[Your University, e.g., State University]</p>
+                    <p class="text-gray-600">
+                        <span class="font-medium">Relevant Coursework:</span> Data Structures & Algorithms, Web
+                        Development, Database Systems, Operating Systems, Software Engineering.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          NEW: EXPERIENCE SECTION
+          - Detail your internships or relevant work experience.
+        -->
+        <section id="experience" class="py-24 bg-white fade-in-section">
+            <div class="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-12">Experience</h2>
+                <div class="space-y-8">
+                    <!-- Experience 1 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg border border-gray-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl sm:text-2xl font-semibold text-blue-700">[Job Title, e.g., Software
+                                Engineer Intern]</h3>
+                            <span class="text-gray-500 font-medium whitespace-nowrap">[e.g., May 2024 - Aug 2024]</span>
+                        </div>
+                        <p class="text-lg text-gray-700 mb-4">[Company Name, e.g., Tech Solutions Inc.]</p>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>Developed and maintained features for a customer-facing web application using React and
+                                Node.js.</li>
+                            <li>Collaborated with a cross-functional team of designers and product managers to deliver
+                                high-quality software.</li>
+                            <li>Wrote unit tests and integration tests to ensure code reliability and performance.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Add more experience blocks here if needed -->
+                    <!-- 
+                    <div class="bg-white p-8 rounded-lg shadow-lg border border-gray-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl sm:text-2xl font-semibold text-blue-700">[Job Title 2]</h3>
+                            <span class="text-gray-500 font-medium whitespace-nowrap">[Dates]</span>
+                        </div>
+                        <p class="text-lg text-gray-700 mb-4">[Company Name 2]</p>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>Responsibility 1...</li>
+                            <li>Responsibility 2...</li>
+                        </ul>
+                    </div>
+                    -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          SKILLS SECTION
+          - List your technical skills. Grouping them helps readability.
+        -->
+        <section id="skills" class="py-24 bg-gray-50 fade-in-section">
+            <div class="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-12">Technical Skills</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Category 1 -->
+                    <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-code mr-3 text-blue-600"></i>
+                            Programming Languages
+                        </h3>
+                        <ul class="space-y-2">
+                            <li class="text-gray-600">Python</li>
+                            <li class="text-gray-600">JavaScript (ES6+)</li>
+                            <li class="text-gray-600">Java</li>
+                            <li class="text-gray-600">HTML5 / CSS3</li>
+                        </ul>
+                    </div>
+                    <!-- Category 2 -->
+                    <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-cogs mr-3 text-green-600"></i>
+                            Frameworks & Libraries
+                        </h3>
+                        <ul class="space-y-2">
+                            <li class="text-gray-600">React</li>
+                            <li class="text-gray-600">Node.js</li>
+                            <li class="text-gray-600">Express.js</li>
+                            <li class="text-gray-600">Tailwind CSS</li>
+                            <li class="text-gray-600">Flask / Django</li>
+                        </ul>
+                    </div>
+                    <!-- Category 3 -->
+                    <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-tools mr-3 text-yellow-600"></i>
+                            Tools & Platforms
+                        </h3>
+                        <ul class="space-y-2">
+                            <li class="text-gray-600">Git & GitHub</li>
+                            <li class="text-gray-600">SQL (PostgreSQL, MySQL)</li>
+                            <li class="text-gray-600">Firebase</li>
+                            <li class="text-gray-600">Docker</li>
+                            <li class="text-gray-600">Figma</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          PROJECTS SECTION
+          - This is the most important section.
+          - Add 3-4 of your best projects.
+          - Use clear titles and concise descriptions.
+          - Add tags for the technologies used.
+          - Link to GitHub and a live demo (if you have one).
+        -->
+        <section id="projects" class="py-24 bg-white fade-in-section">
+            <div class="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-12">Projects</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Project 1 -->
+                    <div
+                        class="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-200 transform hover:scale-[1.02] hover:shadow-xl transition-all duration-300">
+                        <img src="https://placehold.co/600x400/E0E7FF/3730A3?text=Project+1"
+                            alt="Project 1 Screenshot" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">[Project Title 1]</h3>
+                            <p class="text-gray-600 mb-4">
+                                A brief but clear description of your project, what it does, and the problem it solves.
+                            </p>
+                            <!-- Tech Tags -->
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">React</span>
+                                <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Node.js</span>
+                                <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Firebase</span>
+                            </div>
+                            <!-- Links -->
+                            <div class="flex space-x-4">
+                                <a href="[github-link]" target="_blank" rel="noopener noreferrer"
+                                    class="text-blue-600 hover:text-blue-800 font-medium transition-colors duration-200">
+                                    <i class="fab fa-github mr-1"></i> GitHub
+                                </a>
+                                <a href="[live-demo-link]" target="_blank" rel="noopener noreferrer"
+                                    class="text-blue-600 hover:text-blue-800 font-medium transition-colors duration-200">
+                                    <i class="fas fa-external-link-alt mr-1"></i> Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div
+                        class="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-200 transform hover:scale-[1.02] hover:shadow-xl transition-all duration-300">
+                        <img src="https://placehold.co/600x400/E0F2F1/004D40?text=Project+2"
+                            alt="Project 2 Screenshot" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">[Project Title 2]</h3>
+                            <p class="text-gray-600 mb-4">
+                                A brief but clear description of your project, what it does, and the problem it solves.
+                            </p>
+                            <!-- Tech Tags -->
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Python</span>
+                                <span class="bg-pink-100 text-pink-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Flask</span>
+                                <span class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">SQL</span>
+                            </div>
+                            <!-- Links -->
+                            <div class="flex space-x-4">
+                                <a href="[github-link]" target="_blank" rel="noopener noreferrer"
+                                    class="text-blue-600 hover:text-blue-800 font-medium transition-colors duration-200">
+                                    <i class="fab fa-github mr-1"></i> GitHub
+                                </a>
+                                <!-- Add 'hidden' if there's no live demo -->
+                                <a href="[live-demo-link]" target="_blank" rel="noopener noreferrer"
+                                    class="text-blue-600 hover:text-blue-800 font-medium transition-colors duration-200 hidden">
+                                    <i class="fas fa-external-link-alt mr-1"></i> Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div
+                        class="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-200 transform hover:scale-[1.02] hover:shadow-xl transition-all duration-300">
+                        <img src="https://placehold.co/600x400/FFF9C4/F57F17?text=Project+3"
+                            alt="Project 3 Screenshot" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">[Project Title 3]</h3>
+                            <p class="text-gray-600 mb-4">
+                                A brief but clear description of your project, what it does, and the problem it solves.
+                            </p>
+                            <!-- Tech Tags -->
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-purple-100 text-purple-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Java</span>
+                                <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Spring
+                                    Boot</span>
+                            </div>
+                            <!-- Links -->
+                            <div class="flex space-x-4">
+                                <a href="[github-link]" target="_blank" rel="noopener noreferrer"
+                                    class="text-blue-600 hover:text-blue-800 font-medium transition-colors duration-200">
+                                    <i class="fab fa-github mr-1"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 
+          CONTACT SECTION
+          - A simple 'mailto' link is the easiest for a static site.
+          - No complex form setup needed.
+        -->
+        <section id="contact" class="py-24 bg-gray-50 fade-in-section">
+            <div class="container mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">Get In Touch</h2>
+                <p class="text-lg text-gray-600 leading-relaxed mb-8">
+                    I'm currently looking for new opportunities and my inbox is always open. Whether you have a
+                    question or just want to say hi, I'll try my best to get back to you!
+                </p>
+                <a href="mailto:your-email@example.com"
+                    class="inline-block bg-blue-600 text-white font-medium text-lg py-3 px-8 rounded-lg shadow-md hover:bg-blue-700 transition-all duration-200">
+                    Say Hello
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 
+      FOOTER
+      - Simple and clean.
+    -->
+    <footer class="py-8 bg-white border-t border-gray-200">
+        <div class="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 text-center text-gray-500">
+            <p>&copy; <span id="current-year"></span> [Your Name]. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 
+      JavaScript 
+      - Gets the current year for the footer.
+      - Adds smooth scrolling for anchor links.
+      - Adds simple fade-in-on-scroll animation.
+    -->
+    <script>
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const menuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const menuLinks = document.querySelectorAll('.mobile-menu-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            // Change icon
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            }
+        }
+
+        menuButton.addEventListener('click', toggleMenu);
+
+        // Close menu when a link is clicked
+        menuLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+
+        // Simple fade-in-on-scroll observer
+        const sections = document.querySelectorAll('.fade-in-section');
+        const options = {
+            root: null, // relative to viewport
+            rootMargin: '0px',
+            threshold: 0.1 // 10% of the section must be visible
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, options);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+
+</body>
+
+</html>
+
